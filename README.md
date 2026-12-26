@@ -1,4 +1,4 @@
-# Portfólio de Larissa Sena
+# Portfólio de Larissa Leiticia
 
 Site pessoal em português e inglês, feito em HTML, CSS e JavaScript puros e preparado para o GitHub Pages: https://larissasenap.github.io/
 
