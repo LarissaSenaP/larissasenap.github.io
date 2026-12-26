@@ -1,0 +1,17 @@
+# Credenciais e configuração real
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+credenciais/
+
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.zip

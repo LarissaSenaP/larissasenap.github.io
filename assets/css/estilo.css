@@ -1,0 +1,570 @@
+/* Portfólio de Larissa Sena
+   1. Fontes  2. Cores e medidas  3. Base  4. Botões e links
+   5. Topo  6. Apresentação  7. Seções  8. Projetos
+   9. Competências  10. Trajetória  11. Formação e contato  12. Telas menores  13. Impressão */
+
+/* 1. Fontes */
+@font-face {
+  font-family: "Barlow";
+  src: url("../fontes/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fontes/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fontes/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* 2. Cores e medidas */
+:root {
+  color-scheme: light dark;
+  --petroleo-profundo: #062b36;
+  --petroleo: #0b4250;
+  --azul: #1463c4;
+  --azul-ativo: #0f4e9c;
+  --ciano: #19c8e6;
+  --branco: #ffffff;
+  --sobre-petroleo: #c9dde2;
+
+  --fundo: #ffffff;
+  --fundo-alternado: #f3f7f8;
+  --cartao: #ffffff;
+  --texto: #263238;
+  --texto-apoio: #55646b;
+  --link: #1463c4;
+  --linha: #d5e0e3;
+  --foco: #0b4250;
+
+  --titulo: "Barlow", "Segoe UI", Arial, sans-serif;
+  --corpo: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --margem: 32px;
+  --entre-secoes: 96px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #071f27;
+    --fundo-alternado: #0a2630;
+    --cartao: #0c2d38;
+    --texto: #e6f0f2;
+    --texto-apoio: #a3b8be;
+    --link: #6fb1ff;
+    --linha: #1d4552;
+    --foco: #19c8e6;
+  }
+}
+
+/* 3. Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1.0625rem/1.6 var(--corpo);
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 2.25rem;
+}
+h3 {
+  font-size: 1.375rem;
+}
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+.largura {
+  width: 100%;
+  max-width: calc(1120px + 2 * var(--margem));
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+.apoio {
+  color: var(--texto-apoio);
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pular {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 2;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--branco);
+  color: var(--azul);
+}
+.pular:focus {
+  top: 16px;
+}
+
+/* 4. Botões e links */
+a {
+  color: var(--link);
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+.escuro {
+  --foco: #19c8e6;
+  background: var(--petroleo-profundo);
+  color: var(--branco);
+}
+.escuro a:not(.botao) {
+  color: var(--branco);
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  font: 500 1rem/1.3 var(--corpo);
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao-destaque {
+  background: var(--ciano);
+  color: var(--petroleo-profundo);
+}
+.botao-destaque:hover {
+  background: var(--branco);
+}
+.botao-contorno {
+  border-color: var(--sobre-petroleo);
+  background: transparent;
+  color: var(--branco);
+}
+.botao-contorno:hover {
+  background: var(--petroleo);
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* 5. Topo */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px;
+}
+.topo .marca {
+  font: 600 1.25rem/1 var(--titulo);
+  text-decoration: none;
+  padding-block: 14px;
+}
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.menu a {
+  display: block;
+  padding-block: 10px;
+  text-decoration: none;
+}
+.menu a:hover {
+  text-decoration: underline;
+}
+.menu-botao {
+  display: none;
+}
+
+/* 6. Apresentação */
+.apresentacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 48px 64px;
+  align-items: end;
+  padding-block: 64px 40px;
+}
+.apresentacao h1 {
+  font-size: 4rem;
+  line-height: 1.05;
+  margin-block: 4px 20px;
+}
+.apresentacao .cargo {
+  font-size: 1.25rem;
+  color: var(--sobre-petroleo);
+}
+.apresentacao .frase {
+  max-width: 34ch;
+  margin-bottom: 32px;
+  font-size: 1.375rem;
+  line-height: 1.45;
+}
+.fatos > div {
+  padding-block: 14px;
+  border-top: 1px solid #2b5a68;
+}
+.fatos dt {
+  font-size: 0.875rem;
+  color: var(--sobre-petroleo);
+}
+.sinal {
+  width: 100%;
+  height: 120px;
+}
+.sinal path {
+  fill: none;
+  stroke: var(--ciano);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sinal {
+    animation: desenhar 1.2s ease-out both;
+  }
+}
+@keyframes desenhar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* 7. Seções */
+.secao {
+  padding-block: var(--entre-secoes);
+}
+.secao h2 {
+  margin-bottom: 16px;
+}
+.secao h2 + .apoio {
+  max-width: 68ch;
+  margin-bottom: 40px;
+}
+.alternada {
+  background: var(--fundo-alternado);
+}
+.resumo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 64px;
+}
+.resumo div {
+  display: grid;
+  gap: 16px;
+  max-width: 68ch;
+}
+
+/* 8. Projetos */
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.projeto {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--cartao);
+  overflow: hidden;
+}
+.projeto img {
+  width: 100%;
+  height: auto;
+}
+.projeto-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+.projeto dt,
+.situacao {
+  font-size: 0.875rem;
+  color: var(--texto-apoio);
+}
+.projeto dl {
+  display: grid;
+  gap: 12px;
+}
+.situacao {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+/* 9. Competências */
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin-top: 40px;
+}
+.competencias > div {
+  border-top: 3px solid var(--petroleo);
+  padding-top: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  .competencias > div {
+    border-color: var(--ciano);
+  }
+}
+.competencias ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* 10. Trajetória */
+.trajetoria {
+  margin-top: 40px;
+}
+.trajetoria > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 4px 72px;
+  padding-bottom: 40px;
+}
+.trajetoria > li::before {
+  content: "";
+  position: absolute;
+  left: 211px;
+  top: 12px;
+  bottom: -12px;
+  width: 2px;
+  background: var(--link);
+}
+.trajetoria > li:last-child {
+  padding-bottom: 0;
+}
+.trajetoria > li:last-child::before {
+  display: none;
+}
+.trajetoria > li::after {
+  content: "";
+  position: absolute;
+  left: 205px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--link);
+  border-radius: 50%;
+  background: var(--fundo-alternado);
+}
+.trajetoria > li:first-child::after {
+  background: var(--link);
+}
+.periodo {
+  color: var(--texto-apoio);
+}
+.trajetoria ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-width: 68ch;
+  margin-top: 12px;
+}
+.trajetoria ul li {
+  position: relative;
+  padding-left: 20px;
+}
+.trajetoria ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 10px;
+  height: 2px;
+  background: var(--texto-apoio);
+}
+
+/* 11. Formação e contato */
+.formacao {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  margin-top: 40px;
+}
+.formacao ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.formacao h3 + p {
+  margin-top: 12px;
+}
+.contato p {
+  max-width: 48ch;
+  margin-bottom: 32px;
+  color: var(--sobre-petroleo);
+}
+.contato .email {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+.aviso {
+  min-height: 1.6em;
+  margin-top: 12px;
+}
+footer {
+  border-top: 1px solid #2b5a68;
+}
+.rodape {
+  padding-block: 24px;
+  color: var(--sobre-petroleo);
+  font-size: 0.875rem;
+}
+
+/* 12. Telas menores */
+@media (max-width: 959px) {
+  .apresentacao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .competencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resumo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .projetos,
+  .formacao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trajetoria > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 36px;
+  }
+  .trajetoria > li::before {
+    left: 6px;
+  }
+  .trajetoria > li::after {
+    left: 0;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --margem: 20px;
+    --entre-secoes: 56px;
+  }
+  body {
+    font-size: 1rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  .apresentacao {
+    padding-block: 32px 24px;
+  }
+  .apresentacao h1 {
+    font-size: 2.5rem;
+  }
+  .apresentacao .frase {
+    font-size: 1.1875rem;
+  }
+  .competencias {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sinal {
+    height: 88px;
+  }
+}
+/* O menu só recolhe quando o navegador executa JavaScript */
+@media (max-width: 640px) and (scripting: enabled) {
+  .menu-botao {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+  .menu {
+    display: none;
+    width: 100%;
+  }
+  .menu.aberto {
+    display: block;
+  }
+  .menu ul {
+    flex-direction: column;
+  }
+}
+
+/* 13. Impressão */
+@media print {
+  .menu,
+  .menu-botao,
+  .sinal,
+  .botoes,
+  .aviso {
+    display: none !important;
+  }
+  .escuro,
+  .escuro a:not(.botao),
+  .escuro * {
+    background: none;
+    color: #000000 !important;
+  }
+  .projeto,
+  .trajetoria > li {
+    break-inside: avoid;
+  }
+}
