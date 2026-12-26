@@ -15,14 +15,14 @@ larissasenap.github.io/
 ├── 404.html            página de erro
 ├── assets/
 │   ├── css/estilo.css  cores, medidas e componentes
-│   ├── js/principal.js menu do celular e botão de copiar
+│   ├── js/principal.js menu, simulação, filtro, PDF e copiar link
 │   ├── fontes/         Barlow e IBM Plex Sans, com licenças
-│   └── img/            ícone, projetos e imagem de compartilhamento
+│   └── img/            foto, ícone, projetos e imagem de compartilhamento
 ├── robots.txt
 └── sitemap.xml
 ```
 
-Não há etapa de build. O site funciona sem JavaScript: ele só recolhe o menu e copia o e-mail.
+Não há etapa de build. Sem JavaScript, todo o conteúdo continua visível; somem apenas a simulação, o filtro e os botões de PDF e de copiar.
 
 ## Tecnologias
 
@@ -35,7 +35,8 @@ Baixe a pasta e abra `index.html` no navegador.
 ## Como atualizar
 
 - **Novo projeto:** copie um bloco `<article class="projeto">` e troque os textos e a imagem (800 × 450).
-- **Nova experiência:** copie um item da lista `trajetoria`.
+- **Nova experiência:** copie um item da lista `trajetoria` e ajuste `data-area`, usado pelo filtro.
+- **Simulação:** os textos ficam no bloco `dados-simulacao` de cada página.
 - **Cores e medidas:** ficam no começo de `estilo.css`.
 - **Sempre:** faça a mesma mudança em `index.html` e em `en/index.html`.
 

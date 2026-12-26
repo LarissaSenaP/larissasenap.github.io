@@ -20,19 +20,20 @@
     <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fontes/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/estilo.css">
-    <script src="assets/js/principal.js" defer></script>
+    <link rel="stylesheet" href="assets/css/estilo.css?v=1.1.0">
+    <script src="assets/js/principal.js?v=1.1.0" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-    <header class="escuro">
+    <header class="escuro cabecalho">
       <div class="largura topo">
         <a class="marca" href="#conteudo">Larissa Leiticia</a>
         <button class="menu-botao botao botao-contorno" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <nav class="menu" id="menu" aria-label="Principal">
           <ul>
             <li><a href="#projetos">Projetos</a></li>
+            <li class="com-js"><a href="#simulacao">Simulação</a></li>
             <li><a href="#competencias">Competências</a></li>
             <li><a href="#trajetoria">Trajetória</a></li>
             <li><a href="#contato">Contato</a></li>
@@ -50,10 +51,13 @@
             <h1 id="nome">Larissa Leiticia</h1>
             <p class="frase">Do incidente à estabilidade: sustentação de sistemas industriais, monitoramento e automação.</p>
             <div class="botoes">
-              <a class="botao botao-destaque" href="#projetos">Ver projetos</a>
-              <a class="botao botao-contorno" href="#contato">Falar comigo</a>
+              <a class="botao botao-destaque" href="https://www.linkedin.com/in/larissa-sena-6119b51b5">Falar no LinkedIn</a>
+              <a class="botao botao-contorno" href="#projetos">Ver projetos</a>
+              <button class="botao botao-contorno com-js" type="button" data-imprimir>Salvar em PDF</button>
             </div>
+            <p class="so-impressao">linkedin.com/in/larissa-sena-6119b51b5 | github.com/LarissaSenaP | larissasenap.github.io</p>
           </div>
+          <img class="retrato" src="assets/img/larissa.jpg" width="640" height="640" alt="Retrato de Larissa Leiticia">
           <dl class="fatos">
             <div>
               <dt>Hoje</dt>
@@ -88,7 +92,7 @@
       <section class="secao alternada" id="projetos" aria-labelledby="t-projetos">
         <div class="largura">
           <h2 id="t-projetos">Projetos em destaque</h2>
-          <p class="apoio">Versões demonstrativas em desenvolvimento, escritas do zero e com dados fictícios. As imagens são ilustrações da interface.</p>
+          <p class="apoio">Versões demonstrativas em desenvolvimento, escritas do zero e com dados fictícios. <span class="so-tela">As imagens são ilustrações da interface.</span></p>
           <div class="projetos">
             <article class="projeto">
               <img src="assets/img/central-monitoramento.svg" width="800" height="450" alt="Ilustração do painel com quatro monitores fictícios: fila normal, pasta em atenção, log normal e serviço crítico." loading="lazy">
@@ -136,7 +140,132 @@
         </div>
       </section>
 
-      <section class="secao" id="competencias" aria-labelledby="t-competencias">
+      <section class="secao com-js" id="simulacao" aria-labelledby="t-simulacao">
+        <div class="largura">
+          <h2 id="t-simulacao">Conduza um incidente</h2>
+          <p class="apoio">Cenário fictício e simplificado. Você escolhe cada passo, e a explicação mostra o raciocínio por trás dele.</p>
+          <div class="simulacao">
+            <div class="painel escuro">
+              <p class="estado" data-sim="estado"></p>
+              <p class="fila"><strong data-sim="fila">480</strong> mensagens paradas na fila</p>
+              <svg viewBox="0 0 400 160" role="img" aria-label="Gráfico ilustrativo da fila ao longo do incidente">
+                <path class="grade" d="M0 10H400M0 80H400M0 150H400"/>
+                <path class="curva" data-sim="curva" d=""/>
+              </svg>
+            </div>
+            <div class="decisao">
+              <p class="apoio" data-sim="passo"></p>
+              <h3 data-sim="titulo" tabindex="-1">14h02: a fila de integração parou, com 480 mensagens. Por onde começar?</h3>
+              <div class="opcoes" data-sim="opcoes"></div>
+              <p class="retorno" data-sim="retorno" role="status"></p>
+              <button class="botao botao-azul" type="button" data-sim="avancar" hidden></button>
+            </div>
+          </div>
+          <script type="application/json" id="dados-simulacao">
+{
+ "passo": "Passo {n} de {t}",
+ "proximo": "Próximo passo",
+ "fim": "Ver resultado",
+ "certo": "Boa escolha.",
+ "errado": "Melhor não.",
+ "recomecar": "Recomeçar",
+ "fimTitulo": "Incidente encerrado",
+ "fimTexto": "A fila voltou ao normal, a causa ficou registrada e um novo alerta avisa antes que o problema se repita. É esse caminho, do incidente à estabilidade, que orienta o meu trabalho.",
+ "estados": [
+  "Crítico",
+  "Impacto confirmado",
+  "Causa encontrada",
+  "Recuperado",
+  "Estável"
+ ],
+ "passos": [
+  {
+   "t": "14h02: a fila de integração parou, com 480 mensagens. Por onde começar?",
+   "o": [
+    [
+     "Reiniciar todos os servidores",
+     "Isso derruba o que ainda funciona e pode apagar as pistas da causa.",
+     0
+    ],
+    [
+     "Confirmar o impacto e registrar o incidente",
+     "Saber o que foi afetado define a prioridade, e o registro mantém todos informados.",
+     1
+    ],
+    [
+     "Esperar o próximo alerta",
+     "A fila continua crescendo, e a produção pode ficar sem ordens.",
+     0
+    ]
+   ]
+  },
+  {
+   "t": "A produção ainda roda, mas por pouco tempo. Onde procurar a causa?",
+   "o": [
+    [
+     "Cruzar o horário do alerta com os logs e os serviços",
+     "O log mostra que o serviço de integração parou às 13h58, por falta de espaço em disco.",
+     1
+    ],
+    [
+     "Apagar as mensagens da fila",
+     "O alerta some, mas os dados de produção se perdem.",
+     0
+    ],
+    [
+     "Trocar a configuração da integração",
+     "Mudar algo antes do diagnóstico pode criar um segundo problema.",
+     0
+    ]
+   ]
+  },
+  {
+   "t": "O disco encheu e o serviço parou. Como restabelecer?",
+   "o": [
+    [
+     "Só iniciar o serviço de novo",
+     "Sem espaço em disco, ele para outra vez em poucos minutos.",
+     0
+    ],
+    [
+     "Reinstalar o sistema",
+     "É demorado, arriscado e não resolve a falta de espaço.",
+     0
+    ],
+    [
+     "Liberar espaço, iniciar o serviço e acompanhar a fila",
+     "O serviço volta e a fila cai de 512 para zero, sem perder mensagens.",
+     1
+    ]
+   ]
+  },
+  {
+   "t": "A fila zerou. O que falta?",
+   "o": [
+    [
+     "Fechar o chamado",
+     "A operação voltou, mas nada impede que o disco encha de novo.",
+     0
+    ],
+    [
+     "Documentar a causa e monitorar o espaço em disco",
+     "O próximo aviso chega antes da parada, e a equipe já sabe o que fazer.",
+     1
+    ],
+    [
+     "Aumentar o limite do alerta da fila",
+     "O aviso chegaria mais tarde, e a causa continuaria lá.",
+     0
+    ]
+   ]
+  }
+ ]
+}
+          </script>
+        </div>
+      </section>
+
+      <section class="secao alternada" id="competencias" aria-labelledby="t-competencias">
         <div class="largura">
           <h2 id="t-competencias">Competências</h2>
           <div class="competencias">
@@ -180,9 +309,20 @@
         </div>
       </section>
 
-      <section class="secao alternada" id="trajetoria" aria-labelledby="t-trajetoria">
+      <section class="secao" id="trajetoria" aria-labelledby="t-trajetoria">
         <div class="largura">
           <h2 id="t-trajetoria">Trajetória</h2>
+          <div class="filtros com-js" role="group" aria-label="Filtrar por experiência">
+            <button type="button" data-filtro="" aria-pressed="true">Tudo</button>
+            <button type="button" data-filtro="mes" aria-pressed="false">MES</button>
+            <button type="button" data-filtro="sql" aria-pressed="false">SQL Server</button>
+            <button type="button" data-filtro="monitoramento" aria-pressed="false">Monitoramento</button>
+            <button type="button" data-filtro="incidentes" aria-pressed="false">Incidentes</button>
+            <button type="button" data-filtro="gestao" aria-pressed="false">Liderança e SLAs</button>
+            <button type="button" data-filtro="suporte" aria-pressed="false">Suporte ao usuário</button>
+            <button type="button" data-filtro="redes" aria-pressed="false">Redes</button>
+          </div>
+          <p class="apoio contagem com-js" role="status" data-modelo="{n} de {t} experiências"></p>
           <ol class="trajetoria">
             <li>
               <p class="periodo">out. 2026 – atual</p>
@@ -190,9 +330,9 @@
                 <h3>Analista de Sistemas Júnior</h3>
                 <p class="apoio">Setor automotivo</p>
                 <ul>
-                  <li>Sustentação de sistemas MES e de rastreabilidade</li>
-                  <li>Investigação de falhas em aplicações, serviços e servidores</li>
-                  <li>Consultas em SQL Server, análise de logs e monitoramento com Zabbix</li>
+                  <li data-area="mes">Sustentação de sistemas MES e de rastreabilidade</li>
+                  <li data-area="incidentes">Investigação de falhas em aplicações, serviços e servidores</li>
+                  <li data-area="sql monitoramento">Consultas em SQL Server, análise de logs e monitoramento com Zabbix</li>
                 </ul>
               </div>
             </li>
@@ -202,9 +342,9 @@
                 <h3>Líder de Equipe</h3>
                 <p class="apoio">Setor automotivo</p>
                 <ul>
-                  <li>Liderança de cerca de 16 pessoas no suporte em campo</li>
-                  <li>Definição e análise de KPIs e cumprimento de SLAs</li>
-                  <li>Padronização e documentação de processos</li>
+                  <li data-area="gestao">Liderança de cerca de 16 pessoas no suporte em campo</li>
+                  <li data-area="gestao">Definição e análise de KPIs e cumprimento de SLAs</li>
+                  <li data-area="gestao">Padronização e documentação de processos</li>
                 </ul>
               </div>
             </li>
@@ -214,8 +354,8 @@
                 <h3>Analista de Suporte Técnico N1</h3>
                 <p class="apoio">Setor automotivo</p>
                 <ul>
-                  <li>Triagem, diagnóstico e resolução de incidentes</li>
-                  <li>Suporte a Windows, Microsoft 365 e impressoras térmicas</li>
+                  <li data-area="incidentes">Triagem, diagnóstico e resolução de incidentes</li>
+                  <li data-area="suporte">Suporte a Windows, Microsoft 365 e impressoras térmicas</li>
                 </ul>
               </div>
             </li>
@@ -225,8 +365,8 @@
                 <h3>Técnico de Atendimento N1</h3>
                 <p class="apoio">Clube esportivo</p>
                 <ul>
-                  <li>Atendimento remoto e apoio em acessos de usuários</li>
-                  <li>Escalonamento documentado e base de conhecimento</li>
+                  <li data-area="suporte">Atendimento remoto e apoio em acessos de usuários</li>
+                  <li data-area="suporte">Escalonamento documentado e base de conhecimento</li>
                 </ul>
               </div>
             </li>
@@ -236,8 +376,8 @@
                 <h3>Técnico de Suporte</h3>
                 <p class="apoio">Comércio eletrônico</p>
                 <ul>
-                  <li>Gestão de chamados no Jira</li>
-                  <li>Suporte a estações, impressoras e conectividade de rede</li>
+                  <li data-area="suporte">Gestão de chamados no Jira</li>
+                  <li data-area="suporte redes">Suporte a estações, impressoras e conectividade de rede</li>
                 </ul>
               </div>
             </li>
@@ -247,8 +387,8 @@
                 <h3>Analista de Redes</h3>
                 <p class="apoio">Comércio eletrônico</p>
                 <ul>
-                  <li>Acompanhamento da rede e de métricas no Grafana</li>
-                  <li>Cabeamento, testes e configuração inicial de switches e roteadores</li>
+                  <li data-area="monitoramento redes">Acompanhamento da rede e de métricas no Grafana</li>
+                  <li data-area="redes">Cabeamento, testes e configuração inicial de switches e roteadores</li>
                 </ul>
               </div>
             </li>
@@ -256,7 +396,7 @@
         </div>
       </section>
 
-      <section class="secao" aria-labelledby="t-formacao">
+      <section class="secao alternada" aria-labelledby="t-formacao">
         <div class="largura">
           <h2 id="t-formacao">Formação</h2>
           <div class="formacao">
@@ -287,7 +427,9 @@
           <div class="botoes">
             <a class="botao botao-destaque" href="https://www.linkedin.com/in/larissa-sena-6119b51b5">LinkedIn</a>
             <a class="botao botao-contorno" href="https://github.com/LarissaSenaP">GitHub</a>
+            <button class="botao botao-contorno com-js" type="button" data-copiar="https://larissasenap.github.io/" data-sucesso="Link copiado." data-erro="Não foi possível copiar. O endereço é larissasenap.github.io">Copiar link do site</button>
           </div>
+          <p class="aviso" role="status"></p>
         </div>
       </section>
     </main>

@@ -20,19 +20,20 @@
     <link rel="icon" href="../assets/img/icone.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/fontes/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/estilo.css">
-    <script src="../assets/js/principal.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/estilo.css?v=1.1.0">
+    <script src="../assets/js/principal.js?v=1.1.0" defer></script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Skip to content</a>
 
-    <header class="escuro">
+    <header class="escuro cabecalho">
       <div class="largura topo">
         <a class="marca" href="#conteudo">Larissa Leiticia</a>
         <button class="menu-botao botao botao-contorno" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
         <nav class="menu" id="menu" aria-label="Main">
           <ul>
             <li><a href="#projetos">Projects</a></li>
+            <li class="com-js"><a href="#simulacao">Simulation</a></li>
             <li><a href="#competencias">Skills</a></li>
             <li><a href="#trajetoria">Experience</a></li>
             <li><a href="#contato">Contact</a></li>
@@ -50,10 +51,13 @@
             <h1 id="nome">Larissa Leiticia</h1>
             <p class="frase">From incident to stability: industrial systems support, monitoring and automation.</p>
             <div class="botoes">
-              <a class="botao botao-destaque" href="#projetos">See projects</a>
-              <a class="botao botao-contorno" href="#contato">Get in touch</a>
+              <a class="botao botao-destaque" href="https://www.linkedin.com/in/larissa-sena-6119b51b5">Message me on LinkedIn</a>
+              <a class="botao botao-contorno" href="#projetos">See projects</a>
+              <button class="botao botao-contorno com-js" type="button" data-imprimir>Save as PDF</button>
             </div>
+            <p class="so-impressao">linkedin.com/in/larissa-sena-6119b51b5 | github.com/LarissaSenaP | larissasenap.github.io</p>
           </div>
+          <img class="retrato" src="../assets/img/larissa.jpg" width="640" height="640" alt="Portrait of Larissa Leiticia">
           <dl class="fatos">
             <div>
               <dt>Now</dt>
@@ -88,7 +92,7 @@
       <section class="secao alternada" id="projetos" aria-labelledby="t-projetos">
         <div class="largura">
           <h2 id="t-projetos">Featured projects</h2>
-          <p class="apoio">Demo versions in development, written from scratch with fictional data. The images are illustrations of the interface.</p>
+          <p class="apoio">Demo versions in development, written from scratch with fictional data. <span class="so-tela">The images are illustrations of the interface.</span></p>
           <div class="projetos">
             <article class="projeto">
               <img src="../assets/img/central-monitoramento-en.svg" width="800" height="450" alt="Illustration of the dashboard with four fictional monitors: queue normal, folder warning, log normal and service critical." loading="lazy">
@@ -136,7 +140,132 @@
         </div>
       </section>
 
-      <section class="secao" id="competencias" aria-labelledby="t-competencias">
+      <section class="secao com-js" id="simulacao" aria-labelledby="t-simulacao">
+        <div class="largura">
+          <h2 id="t-simulacao">Handle an incident</h2>
+          <p class="apoio">A simplified, fictional scenario. You choose each step, and the explanation shows the reasoning behind it.</p>
+          <div class="simulacao">
+            <div class="painel escuro">
+              <p class="estado" data-sim="estado"></p>
+              <p class="fila"><strong data-sim="fila">480</strong> messages stuck in the queue</p>
+              <svg viewBox="0 0 400 160" role="img" aria-label="Illustrative chart of the queue during the incident">
+                <path class="grade" d="M0 10H400M0 80H400M0 150H400"/>
+                <path class="curva" data-sim="curva" d=""/>
+              </svg>
+            </div>
+            <div class="decisao">
+              <p class="apoio" data-sim="passo"></p>
+              <h3 data-sim="titulo" tabindex="-1">2:02 pm: the integration queue has stopped, with 480 messages. Where do you start?</h3>
+              <div class="opcoes" data-sim="opcoes"></div>
+              <p class="retorno" data-sim="retorno" role="status"></p>
+              <button class="botao botao-azul" type="button" data-sim="avancar" hidden></button>
+            </div>
+          </div>
+          <script type="application/json" id="dados-simulacao">
+{
+ "passo": "Step {n} of {t}",
+ "proximo": "Next step",
+ "fim": "See the result",
+ "certo": "Good choice.",
+ "errado": "Better not.",
+ "recomecar": "Start over",
+ "fimTitulo": "Incident closed",
+ "fimTexto": "The queue is back to normal, the cause is on record and a new alert will warn the team before it happens again. That path, from incident to stability, is what guides my work.",
+ "estados": [
+  "Critical",
+  "Impact confirmed",
+  "Cause found",
+  "Recovered",
+  "Stable"
+ ],
+ "passos": [
+  {
+   "t": "2:02 pm: the integration queue has stopped, with 480 messages. Where do you start?",
+   "o": [
+    [
+     "Restart every server",
+     "That takes down what still works and may erase clues to the cause.",
+     0
+    ],
+    [
+     "Confirm the impact and log the incident",
+     "Knowing what is affected sets the priority, and the record keeps everyone informed.",
+     1
+    ],
+    [
+     "Wait for the next alert",
+     "The queue keeps growing, and production may run out of orders.",
+     0
+    ]
+   ]
+  },
+  {
+   "t": "Production is still running, but not for long. Where do you look for the cause?",
+   "o": [
+    [
+     "Compare the alert time with logs and services",
+     "The log shows that the integration service stopped at 1:58 pm because the disk was full.",
+     1
+    ],
+    [
+     "Delete the messages in the queue",
+     "The alert goes away, but production data is lost.",
+     0
+    ],
+    [
+     "Change the integration settings",
+     "Changing things before the diagnosis can create a second problem.",
+     0
+    ]
+   ]
+  },
+  {
+   "t": "The disk filled up and the service stopped. How do you restore it?",
+   "o": [
+    [
+     "Just start the service again",
+     "With no disk space, it stops again within minutes.",
+     0
+    ],
+    [
+     "Reinstall the system",
+     "It is slow and risky, and it does not fix the lack of space.",
+     0
+    ],
+    [
+     "Free up space, start the service and watch the queue",
+     "The service is back and the queue drops from 512 to zero, with no messages lost.",
+     1
+    ]
+   ]
+  },
+  {
+   "t": "The queue is empty. What is left to do?",
+   "o": [
+    [
+     "Close the ticket",
+     "Operations are back, but nothing stops the disk from filling up again.",
+     0
+    ],
+    [
+     "Document the cause and monitor disk space",
+     "The next warning arrives before the outage, and the team knows what to do.",
+     1
+    ],
+    [
+     "Raise the queue alert threshold",
+     "The warning would come later, and the cause would still be there.",
+     0
+    ]
+   ]
+  }
+ ]
+}
+          </script>
+        </div>
+      </section>
+
+      <section class="secao alternada" id="competencias" aria-labelledby="t-competencias">
         <div class="largura">
           <h2 id="t-competencias">Skills</h2>
           <div class="competencias">
@@ -180,9 +309,20 @@
         </div>
       </section>
 
-      <section class="secao alternada" id="trajetoria" aria-labelledby="t-trajetoria">
+      <section class="secao" id="trajetoria" aria-labelledby="t-trajetoria">
         <div class="largura">
           <h2 id="t-trajetoria">Experience</h2>
+          <div class="filtros com-js" role="group" aria-label="Filter by experience">
+            <button type="button" data-filtro="" aria-pressed="true">All</button>
+            <button type="button" data-filtro="mes" aria-pressed="false">MES</button>
+            <button type="button" data-filtro="sql" aria-pressed="false">SQL Server</button>
+            <button type="button" data-filtro="monitoramento" aria-pressed="false">Monitoring</button>
+            <button type="button" data-filtro="incidentes" aria-pressed="false">Incidents</button>
+            <button type="button" data-filtro="gestao" aria-pressed="false">Leadership and SLAs</button>
+            <button type="button" data-filtro="suporte" aria-pressed="false">User support</button>
+            <button type="button" data-filtro="redes" aria-pressed="false">Networking</button>
+          </div>
+          <p class="apoio contagem com-js" role="status" data-modelo="{n} of {t} roles"></p>
           <ol class="trajetoria">
             <li>
               <p class="periodo">Oct 2026 – present</p>
@@ -190,9 +330,9 @@
                 <h3>Junior Systems Analyst</h3>
                 <p class="apoio">Automotive industry</p>
                 <ul>
-                  <li>Support for MES and traceability systems</li>
-                  <li>Troubleshooting of applications, services and servers</li>
-                  <li>SQL Server queries, log analysis and Zabbix monitoring</li>
+                  <li data-area="mes">Support for MES and traceability systems</li>
+                  <li data-area="incidentes">Troubleshooting of applications, services and servers</li>
+                  <li data-area="sql monitoramento">SQL Server queries, log analysis and Zabbix monitoring</li>
                 </ul>
               </div>
             </li>
@@ -202,9 +342,9 @@
                 <h3>Team Lead</h3>
                 <p class="apoio">Automotive industry</p>
                 <ul>
-                  <li>Led about 16 people in field support</li>
-                  <li>Defined and analyzed KPIs and met SLAs</li>
-                  <li>Standardized and documented processes</li>
+                  <li data-area="gestao">Led about 16 people in field support</li>
+                  <li data-area="gestao">Defined and analyzed KPIs and met SLAs</li>
+                  <li data-area="gestao">Standardized and documented processes</li>
                 </ul>
               </div>
             </li>
@@ -214,8 +354,8 @@
                 <h3>L1 Technical Support Analyst</h3>
                 <p class="apoio">Automotive industry</p>
                 <ul>
-                  <li>Incident triage, diagnosis and resolution</li>
-                  <li>Support for Windows, Microsoft 365 and thermal printers</li>
+                  <li data-area="incidentes">Incident triage, diagnosis and resolution</li>
+                  <li data-area="suporte">Support for Windows, Microsoft 365 and thermal printers</li>
                 </ul>
               </div>
             </li>
@@ -225,8 +365,8 @@
                 <h3>L1 Service Desk Technician</h3>
                 <p class="apoio">Sports club</p>
                 <ul>
-                  <li>Remote support and help with user access</li>
-                  <li>Documented escalation and knowledge base updates</li>
+                  <li data-area="suporte">Remote support and help with user access</li>
+                  <li data-area="suporte">Documented escalation and knowledge base updates</li>
                 </ul>
               </div>
             </li>
@@ -236,8 +376,8 @@
                 <h3>Support Technician</h3>
                 <p class="apoio">E-commerce</p>
                 <ul>
-                  <li>Ticket management in Jira</li>
-                  <li>Support for workstations, printers and network connectivity</li>
+                  <li data-area="suporte">Ticket management in Jira</li>
+                  <li data-area="suporte redes">Support for workstations, printers and network connectivity</li>
                 </ul>
               </div>
             </li>
@@ -247,8 +387,8 @@
                 <h3>Network Analyst</h3>
                 <p class="apoio">E-commerce</p>
                 <ul>
-                  <li>Network and metrics monitoring in Grafana</li>
-                  <li>Cabling, testing and initial setup of switches and routers</li>
+                  <li data-area="monitoramento redes">Network and metrics monitoring in Grafana</li>
+                  <li data-area="redes">Cabling, testing and initial setup of switches and routers</li>
                 </ul>
               </div>
             </li>
@@ -256,7 +396,7 @@
         </div>
       </section>
 
-      <section class="secao" aria-labelledby="t-formacao">
+      <section class="secao alternada" aria-labelledby="t-formacao">
         <div class="largura">
           <h2 id="t-formacao">Education</h2>
           <div class="formacao">
@@ -287,7 +427,9 @@
           <div class="botoes">
             <a class="botao botao-destaque" href="https://www.linkedin.com/in/larissa-sena-6119b51b5">LinkedIn</a>
             <a class="botao botao-contorno" href="https://github.com/LarissaSenaP">GitHub</a>
+            <button class="botao botao-contorno com-js" type="button" data-copiar="https://larissasenap.github.io/en/" data-sucesso="Link copied." data-erro="Could not copy. The address is larissasenap.github.io/en/">Copy site link</button>
           </div>
+          <p class="aviso" role="status"></p>
         </div>
       </section>
     </main>

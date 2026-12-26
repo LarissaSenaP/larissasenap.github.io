@@ -1,7 +1,7 @@
 /* Portfólio de Larissa Leiticia
    1. Fontes  2. Cores e medidas  3. Base  4. Botões e links
    5. Topo  6. Apresentação  7. Seções  8. Projetos
-   9. Competências  10. Trajetória  11. Formação e contato  12. Telas menores  13. Impressão */
+   9. Competências e simulação  10. Trajetória  11. Formação e contato  12. Telas menores  13. Impressão */
 
 /* 1. Fontes */
 @font-face {
@@ -68,7 +68,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 24px;
   -webkit-text-size-adjust: 100%;
 }
@@ -142,6 +141,25 @@ svg {
   top: 16px;
 }
 
+[hidden] {
+  display: none !important;
+}
+.so-impressao {
+  display: none;
+}
+/* Partes interativas somem quando o navegador não executa JavaScript */
+@media (scripting: none) {
+  .com-js {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* 4. Botões e links */
 a {
   color: var(--link);
@@ -189,6 +207,13 @@ a:hover {
 .botao-contorno:hover {
   background: var(--petroleo);
 }
+.botao-azul {
+  background: var(--azul);
+  color: var(--branco);
+}
+.botao-azul:hover {
+  background: var(--azul-ativo);
+}
 .botoes {
   display: flex;
   flex-wrap: wrap;
@@ -196,6 +221,16 @@ a:hover {
 }
 
 /* 5. Topo */
+@media (min-width: 960px) and (min-height: 600px) {
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  html {
+    scroll-padding-top: 88px;
+  }
+}
 .topo {
   display: flex;
   flex-wrap: wrap;
@@ -219,6 +254,9 @@ a:hover {
   padding-block: 10px;
   text-decoration: none;
 }
+.menu a[aria-current] {
+  box-shadow: inset 0 -3px var(--ciano);
+}
 .menu a:hover {
   text-decoration: underline;
 }
@@ -229,9 +267,9 @@ a:hover {
 /* 6. Apresentação */
 .apresentacao {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 48px 64px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px 64px;
+  align-items: center;
   padding-block: 64px 40px;
 }
 .apresentacao h1 {
@@ -248,6 +286,18 @@ a:hover {
   margin-bottom: 32px;
   font-size: 1.375rem;
   line-height: 1.45;
+}
+.retrato {
+  width: 100%;
+  height: auto;
+  border: 4px solid var(--ciano);
+  border-radius: 50%;
+}
+.fatos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
 }
 .fatos > div {
   padding-block: 14px;
@@ -368,7 +418,131 @@ a:hover {
   margin-top: 16px;
 }
 
+.simulacao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--cartao);
+  overflow: hidden;
+}
+.painel,
+.decisao {
+  padding: 32px;
+}
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.painel svg {
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+}
+.estado {
+  align-self: start;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #b3263a;
+  font-weight: 500;
+}
+.estado[data-nivel="1"],
+.estado[data-nivel="2"] {
+  background: #9a5b00;
+}
+.estado[data-nivel="3"],
+.estado[data-nivel="4"] {
+  background: #1b7f5c;
+}
+.fila {
+  color: var(--sobre-petroleo);
+}
+.fila strong {
+  display: block;
+  color: var(--branco);
+  font: 600 3.5rem/1 var(--titulo);
+  font-variant-numeric: tabular-nums;
+}
+.grade,
+.curva {
+  fill: none;
+}
+.grade {
+  stroke: #2b5a68;
+}
+.curva {
+  stroke: var(--ciano);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.decisao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 480px;
+}
+.opcoes {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.opcoes button,
+.filtros button {
+  border: 1.5px solid #7a8d94;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: 400 1rem/1.4 var(--corpo);
+  cursor: pointer;
+}
+.opcoes button {
+  min-height: 52px;
+  padding: 12px 16px;
+  text-align: left;
+}
+.opcoes button:hover:enabled,
+.filtros button:hover {
+  border-color: var(--link);
+}
+.opcoes button:disabled {
+  cursor: default;
+}
+.opcoes .certa {
+  border-color: #1b7f5c;
+  box-shadow: inset 5px 0 #1b7f5c;
+}
+.opcoes .errada {
+  border-style: dashed;
+  color: var(--texto-apoio);
+}
+.retorno {
+  min-height: 3.2em;
+}
+
 /* 10. Trajetória */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.filtros button {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+.filtros button[aria-pressed="true"] {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
+}
+.contagem {
+  margin-top: 16px;
+}
+.trajetoria .em-foco {
+  font-weight: 500;
+}
 .trajetoria {
   margin-top: 40px;
 }
@@ -388,10 +562,12 @@ a:hover {
   width: 2px;
   background: var(--link);
 }
-.trajetoria > li:last-child {
+.trajetoria > li:last-child,
+.trajetoria > li.ultima {
   padding-bottom: 0;
 }
-.trajetoria > li:last-child::before {
+.trajetoria > li:last-child::before,
+.trajetoria > li.ultima::before {
   display: none;
 }
 .trajetoria > li::after {
@@ -403,7 +579,7 @@ a:hover {
   height: 14px;
   border: 3px solid var(--link);
   border-radius: 50%;
-  background: var(--fundo-alternado);
+  background: var(--fundo);
 }
 .trajetoria > li:first-child::after {
   background: var(--link);
@@ -428,8 +604,7 @@ a:hover {
   left: 0;
   top: 0.8em;
   width: 10px;
-  height: 2px;
-  background: var(--texto-apoio);
+  border-top: 2px solid var(--texto-apoio);
 }
 
 /* 11. Formação e contato */
@@ -474,6 +649,10 @@ footer {
 /* 12. Telas menores */
 @media (max-width: 959px) {
   .apresentacao {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 32px;
+  }
+  .simulacao {
     grid-template-columns: minmax(0, 1fr);
   }
   .competencias {
@@ -484,6 +663,17 @@ footer {
   }
 }
 @media (max-width: 767px) {
+  .apresentacao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .retrato {
+    order: -1;
+    width: 160px;
+  }
+  .painel,
+  .decisao {
+    padding: 20px;
+  }
   .projetos,
   .formacao {
     grid-template-columns: minmax(0, 1fr);
@@ -522,7 +712,8 @@ footer {
   .apresentacao .frase {
     font-size: 1.1875rem;
   }
-  .competencias {
+  .competencias,
+  .fatos {
     grid-template-columns: minmax(0, 1fr);
   }
   .sinal {
@@ -548,23 +739,134 @@ footer {
   }
 }
 
-/* 13. Impressão */
+/* 13. Impressão: vira um currículo enxuto */
 @media print {
-  .menu,
-  .menu-botao,
+  @page {
+    margin: 14mm;
+  }
+  :root {
+    color-scheme: light;
+    --margem: 0px;
+    --entre-secoes: 10px;
+    --fundo: #ffffff;
+    --fundo-alternado: #ffffff;
+    --cartao: #ffffff;
+    --texto: #000000;
+    --texto-apoio: #444444;
+    --link: #444444;
+    --linha: #bbbbbb;
+  }
+  body {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .cabecalho,
+  .com-js,
+  .so-tela,
   .sinal,
   .botoes,
-  .aviso {
+  .aviso,
+  .retrato,
+  .projeto img,
+  .contato,
+  footer,
+  .pular {
     display: none !important;
   }
+  .so-impressao {
+    display: block;
+  }
   .escuro,
-  .escuro a:not(.botao),
   .escuro * {
     background: none;
     color: #000000 !important;
   }
-  .projeto,
+  .apresentacao {
+    display: block;
+    padding-block: 0 8px;
+  }
+  .apresentacao h1 {
+    margin-block: 0 4px;
+    font-size: 24pt;
+  }
+  .apresentacao .cargo,
+  .apresentacao .frase {
+    max-width: none;
+    margin-bottom: 4px;
+    font-size: 11pt;
+  }
+  .fatos {
+    margin-top: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fatos > div {
+    padding-block: 4px;
+    border-color: #bbbbbb;
+  }
+  h2 {
+    font-size: 14pt;
+  }
+  h3 {
+    font-size: 11pt;
+  }
+  .secao h2,
+  .secao h2 + .apoio {
+    margin-bottom: 6px;
+  }
+  .resumo {
+    display: block;
+  }
+  .resumo div,
+  .competencias ul,
+  .formacao ul,
+  .trajetoria ul,
+  .projeto dl {
+    gap: 2px;
+    margin-top: 4px;
+  }
+  .projetos,
+  .formacao,
+  .competencias {
+    gap: 12px 20px;
+    margin-top: 6px;
+  }
+  .projetos,
+  .formacao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .competencias {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .competencias > div {
+    padding-top: 6px;
+    border-top-width: 1px;
+  }
+  .projeto-texto {
+    gap: 6px;
+    padding: 10px;
+  }
+  .situacao {
+    padding-top: 4px;
+  }
+  .trajetoria {
+    margin-top: 6px;
+  }
   .trajetoria > li {
+    grid-template-columns: 156px minmax(0, 1fr);
+    gap: 0 16px;
+    padding: 0 0 8px;
+  }
+  .trajetoria > li::before,
+  .trajetoria > li::after {
+    display: none;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .projeto,
+  .trajetoria > li,
+  .formacao > div {
     break-inside: avoid;
   }
 }
